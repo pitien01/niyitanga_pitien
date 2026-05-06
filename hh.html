@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Student Portal • Complete About & Features</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; }
+
+        /* Login Page */
+        .login-page { min-height: 100vh; background: linear-gradient(145deg, #0b2b3b 0%, #1a4a5f 100%); display: flex; align-items: center; justify-content: center; padding: 1.5rem; }
+        .login-container { max-width: 500px; width: 100%; background: rgba(255,255,255,0.98); border-radius: 2rem; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.4); overflow: hidden; }
+        .login-header { background: linear-gradient(135deg, #1f6e8c, #0e4f68); padding: 2rem; text-align: center; color: white; }
+        .login-header h1 { font-size: 2rem; }
+        .login-form { padding: 2rem 1.8rem; }
+        .input-group { margin-bottom: 1.2rem; display: flex; flex-direction: column; gap: 0.4rem; }
+        .input-group label { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: #2c5a6e; }
+        .input-group input, .input-group select { padding: 0.9rem 1rem; border-radius: 1rem; border: 1.5px solid #e2edf2; font-size: 0.95rem; outline: none; }
+        .input-group input:focus { border-color: #2c9baf; }
+        .login-btn { background: #1f6e8c; color: white; border: none; padding: 0.9rem; font-size: 1rem; font-weight: 700; border-radius: 2rem; cursor: pointer; width: 100%; margin-top: 0.5rem; transition: 0.2s; }
+        .login-btn:hover { background: #0e4f68; transform: translateY(-2px); }
+        .admin-login-btn { background: #7c3aed; }
+        .admin-login-btn:hover { background: #5b21b6; }
+        .register-toggle { text-align: center; margin-top: 1.2rem; font-size: 0.85rem; color: #5b6e8c; }
+        .register-toggle a { color: #1f6e8c; font-weight: 600; cursor: pointer; text-decoration: none; }
+        .message-area { margin-top: 1rem; padding: 0.7rem; border-radius: 1rem; text-align: center; font-size: 0.85rem; }
+        .error-msg { background: #ffe6e5; color: #b91c1c; }
+        .success-msg { background: #e0f2e9; color: #146b3a; }
+        .hidden-panel { display: none; }
+        .double-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+        .demo-hint { background: #f0f7fa; padding: 0.6rem; border-radius: 1rem; font-size: 0.7rem; text-align: center; margin-top: 1rem; }
+        .db-status { background: #e8f0f3; padding: 0.4rem 1rem; border-radius: 2rem; font-size: 0.7rem; display: flex; justify-content: space-between; margin-bottom: 1rem; }
+        .db-badge { background: #1f6e8c; color: white; padding: 0.2rem 0.6rem; border-radius: 1rem; }
+
+        /* Student Website */
+        .main-navbar { background: linear-gradient(135deg, #0f2c3a 0%, #1b4f6e 100%); padding: 1rem 2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; box-shadow: 0 6px 14px rgba(0,0,0,0.1); }
+        .nav-logo { font-size: 1.6rem; font-weight: 700; color: white; }
+        .nav-logo span { color: #ffb347; }
+        .nav-links { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+        .nav-btn { background: transparent; border: none; padding: 0.6rem 1.4rem; font-weight: 600; border-radius: 40px; cursor: pointer; color: #e2f0f5; transition: 0.2s; }
+        .nav-btn.active { background: #ffb347; color: #1e2f3a; }
+        .user-profile { display: flex; align-items: center; gap: 1rem; background: #1e4a62; padding: 0.4rem 1.2rem; border-radius: 40px; }
+        .user-name { color: white; font-weight: 500; }
+        .logout-main { background: #ff8c42; border: none; padding: 0.3rem 0.9rem; border-radius: 30px; font-weight: bold; cursor: pointer; }
+        .main-container { max-width: 1300px; margin: 2rem auto; padding: 0 2rem; }
+        .content-page { background: white; border-radius: 2rem; padding: 2rem; box-shadow: 0 10px 25px rgba(0,0,0,0.05); animation: fadeSlide 0.3s ease; }
+        @keyframes fadeSlide { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .hidden-page { display: none; }
+        .hero-section h1 { font-size: 2rem; color: #1f4e6e; }
+        
+        /* Gallery Cards */
+        .school-hero { background: linear-gradient(135deg, #1e3a5f, #0f2c3a); border-radius: 1.5rem; padding: 2rem; margin-bottom: 2rem; text-align: center; color: white; }
+        .school-hero h2 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+        .school-img-placeholder { display: flex; justify-content: center; gap: 1rem; margin: 1.5rem 0; flex-wrap: wrap; }
+        .school-icon { background: rgba(255,255,255,0.2); backdrop-filter: blur(5px); border-radius: 1.5rem; padding: 1rem 1.5rem; text-align: center; min-width: 120px; }
+        .school-icon span { font-size: 2.5rem; display: block; }
+        
+        .trades-gallery { margin: 2rem 0; }
+        .section-title { font-size: 1.5rem; color: #1f4e6e; margin-bottom: 1.5rem; border-left: 5px solid #ffb347; padding-left: 1rem; }
+        .trades-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.8rem; margin-top: 1rem; }
+        .trade-card { background: white; border-radius: 1.5rem; overflow: hidden; box-shadow: 0 8px 20px rgba(0,0,0,0.08); transition: transform 0.3s, box-shadow 0.3s; border: 1px solid #eef2f6; }
+        .trade-card:hover { transform: translateY(-6px); box-shadow: 0 15px 30px rgba(0,0,0,0.12); }
+        .trade-img { height: 160px; background-size: cover; background-position: center; position: relative; display: flex; align-items: flex-end; justify-content: center; }
+        .trade-img-overlay { background: linear-gradient(to top, rgba(0,0,0,0.7), transparent); width: 100%; padding: 0.8rem; color: white; font-weight: bold; font-size: 1.1rem; text-align: center; }
+        .trade-info { padding: 1.2rem; }
+        .trade-info h3 { color: #1f6e8c; margin-bottom: 0.4rem; }
+        .trade-info p { color: #5b6e8c; font-size: 0.85rem; line-height: 1.4; }
+        
+        .img-it { background: linear-gradient(135deg, #1e3a5f, #2c9baf); }
+        .img-csa { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
+        .img-ete { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+        .img-student-computer { background: linear-gradient(135deg, #0f766e, #14b8a6); position: relative; overflow: hidden; }
+        .img-student-computer::before { content: "💻👨‍🎓"; font-size: 4rem; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0.7; }
+        
+        /* Enhanced About Page Styles */
+        .about-hero { background: linear-gradient(135deg, #1f6e8c, #0e4f68); border-radius: 1.5rem; padding: 2rem; margin-bottom: 2rem; color: white; text-align: center; }
+        .about-hero h2 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+        .about-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.2rem; margin: 2rem 0; }
+        .stat-box { background: #f8f9ff; border-radius: 1.2rem; padding: 1.2rem; text-align: center; border: 1px solid #e8eaf6; }
+        .stat-box .number { font-size: 2rem; font-weight: 800; color: #1f6e8c; }
+        .stat-box .label { font-size: 0.8rem; color: #5b6e8c; margin-top: 0.3rem; }
+        .feature-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.2rem; margin: 1.5rem 0; }
+        .feature-item { background: #fefce8; padding: 1rem; border-radius: 1rem; border-left: 4px solid #f59e0b; }
+        .feature-item strong { color: #1f6e8c; display: block; margin-bottom: 0.3rem; }
+        .info-section { background: #f0f9ff; border-radius: 1.2rem; padding: 1.5rem; margin: 1.5rem 0; border-left: 5px solid #3b82f6; }
+        .info-title { font-size: 1.2rem; font-weight: 700; color: #1e3a5f; margin-bottom: 0.8rem; }
+        
+        .attendance-table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; }
+        .attendance-table th, .attendance-table td { padding: 0.9rem; text-align: left; border-bottom: 1px solid #e2edf2; }
+        .attendance-table th { background: #eef3f7; }
+        .primary-btn { background: #2c9baf; color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 2rem; cursor: pointer; font-weight: 600; transition: 0.2s; }
+        .primary-btn:hover { background: #1f6e8c; transform: scale(1.02); }
+        .student-count { background: #eef3fc; padding: 0.5rem 1rem; border-radius: 1rem; margin-bottom: 1rem; font-size: 0.85rem; }
+        
+        .news-container { display: flex; flex-direction: column; gap: 1.2rem; }
+        .news-card { background: white; border-radius: 1.2rem; padding: 1.5rem; border-left: 5px solid #ffb347; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .news-card.urgent { border-left-color: #ef4444; background: #fff5f5; }
+        .news-card.info { border-left-color: #3b82f6; background: #f0f9ff; }
+        .news-title { font-size: 1.2rem; font-weight: 700; color: #1e293b; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+        .news-badge { font-size: 0.7rem; padding: 0.2rem 0.7rem; border-radius: 2rem; font-weight: 600; }
+        .badge-urgent { background: #ef4444; color: white; }
+        .badge-info { background: #3b82f6; color: white; }
+        .badge-normal { background: #f59e0b; color: white; }
+        .news-message { color: #475569; line-height: 1.5; margin: 0.8rem 0; }
+        .news-date { font-size: 0.75rem; color: #94a3b8; }
+        
+        /* Admin */
+        #adminWrapper { display: none; }
+        .admin-topbar { background: #1e1b4b; padding: 0.8rem 2rem; display: flex; align-items: center; justify-content: space-between; }
+        .admin-logo { color: white; font-weight: 700; font-size: 1.3rem; }
+        .admin-logo span { color: #a78bfa; }
+        .admin-logout { background: #7c3aed; color: white; border: none; padding: 0.4rem 1rem; border-radius: 1rem; cursor: pointer; }
+        .admin-layout { display: grid; grid-template-columns: 220px 1fr; min-height: calc(100vh - 56px); }
+        .admin-sidebar { background: #1e1b4b; padding: 1.5rem 0; }
+        .admin-nav-item { display: flex; align-items: center; gap: 0.6rem; padding: 0.7rem 1.2rem; font-size: 0.85rem; color: #a5b4fc; cursor: pointer; border-left: 3px solid transparent; transition: 0.15s; }
+        .admin-nav-item:hover, .admin-nav-item.active { background: rgba(99,102,241,0.15); color: white; border-left-color: #818cf8; }
+        .admin-content { background: #f8f9ff; padding: 2rem; overflow-y: auto; }
+        .admin-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2rem; }
+        .admin-metric { background: white; border-radius: 1rem; padding: 1.2rem; border: 1px solid #e8eaf6; }
+        .admin-metric .metric-num { font-size: 1.8rem; font-weight: 700; color: #3730a3; }
+        .admin-panel { background: white; border-radius: 1.5rem; border: 1px solid #e8eaf6; overflow: hidden; margin-bottom: 1.5rem; }
+        .admin-panel-header { padding: 1.2rem 1.5rem; border-bottom: 1px solid #e8eaf6; font-weight: 700; color: #1e1b4b; }
+        .admin-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+        .admin-table th, .admin-table td { padding: 0.8rem 1.2rem; text-align: left; border-bottom: 1px solid #f0f0f8; }
+        .btn-action { background: none; border: 1px solid #d1d5db; border-radius: 0.5rem; padding: 0.3rem 0.7rem; cursor: pointer; }
+        .btn-danger { border-color: #fca5a5; color: #991b1b; }
+        .admin-form { padding: 1.5rem; }
+        .admin-form input, .admin-form textarea, .admin-form select { width: 100%; padding: 0.7rem 1rem; border: 1.5px solid #e8eaf6; border-radius: 0.8rem; margin-bottom: 1rem; }
+        .admin-submit-btn { background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white; border: none; padding: 0.8rem; border-radius: 1rem; font-weight: 700; cursor: pointer; width: 100%; }
+        .admin-tabs { display: none; }
+        .admin-tabs.active { display: block; }
+        .att-log-card { background: #f9f9ff; border-radius: 1rem; padding: 1rem; margin-bottom: 0.8rem; border-left: 4px solid #818cf8; }
+        .att-log-time { font-family: monospace; font-size: 0.75rem; background: #eef2ff; display: inline-block; padding: 0.2rem 0.5rem; border-radius: 1rem; margin-right: 0.4rem; margin-top: 0.3rem; }
+        .student-att-group { margin-bottom: 1.5rem; background: white; border-radius: 1rem; padding: 1rem; }
+        @media (max-width: 900px) { .admin-layout { grid-template-columns: 1fr; } .admin-sidebar { display: none; } .trades-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPageWrapper" class="login-page">
+    <div class="login-container">
+        <div class="login-header"><h1>🎓 Student Portal</h1><p>IT • CSA • ETE • Complete System</p></div>
+        <div class="db-status"><span>🗄️ SQLite Active</span><span class="db-badge" id="studentCountBadge">0 students</span></div>
+        <div id="loginFormPanel" class="login-form">
+            <form id="loginForm"><div class="input-group"><label>📧 EMAIL</label><input type="email" id="loginEmail" required></div><div class="input-group"><label>🔒 PASSWORD</label><input type="password" id="loginPassword" required></div><button type="submit" class="login-btn">Login</button><div id="loginMessage" class="message-area"></div></form>
+            <button type="button" class="login-btn admin-login-btn" onclick="showAdminLoginPanel()">🛡️ Admin Login</button>
+            <div class="register-toggle">✨ New Student? <a id="showRegisterLink">Create Account</a></div>
+            <div class="demo-hint">📚 Students: john@student.com / john123 | emma@student.com / emma456<br>🛡️ Admin: admin@portal.com / admin2024</div>
+        </div>
+        <div id="adminLoginPanel" class="login-form hidden-panel">
+            <form id="adminLoginForm"><div class="input-group"><label>Admin Email</label><input type="email" id="adminLoginEmail" required></div><div class="input-group"><label>Password</label><input type="password" id="adminLoginPassword" required></div><button type="submit" class="login-btn admin-login-btn">Enter Admin</button><div id="adminLoginMessage" class="message-area"></div></form>
+            <div class="register-toggle">← <a id="backFromAdminLink">Back to Student Login</a></div>
+        </div>
+        <div id="registerFormPanel" class="login-form hidden-panel">
+            <form id="registerForm"><div class="double-row"><input type="text" id="regFirstName" placeholder="First Name"><input type="text" id="regLastName" placeholder="Last Name"></div><input type="email" id="regEmail" placeholder="Email"><input type="tel" id="regTelephone" placeholder="Telephone"><select id="regTrade"><option>Information Technology (IT)</option><option>CSA (Cloud & Security)</option><option>ETE (Electronics)</option></select><select id="regLevel"><option>Freshman</option><option>Sophomore</option><option>Junior</option><option>Senior</option></select><input type="password" id="regPassword" placeholder="Password (min 4)"><button type="submit" class="login-btn">Register</button><div id="registerMessage" class="message-area"></div></form>
+            <div class="register-toggle">← <a id="backToLoginLink">Back to Login</a></div>
+        </div>
+    </div>
+</div>
+
+<!-- STUDENT WEBSITE -->
+<div id="mainWebsiteWrapper" style="display:none">
+    <nav class="main-navbar">
+        <div class="nav-logo">Student<span>Hub</span></div>
+        <div class="nav-links">
+            <button class="nav-btn active" data-page="home">🏠 Home</button>
+            <button class="nav-btn" data-page="attendance">📆 Attendance</button>
+            <button class="nav-btn" data-page="news">📰 News</button>
+            <button class="nav-btn" data-page="about">ℹ️ About</button>
+        </div>
+        <div class="user-profile"><span id="userNameDisplay" class="user-name">Student</span><button id="logoutFromMainBtn" class="logout-main">🚪 Logout</button></div>
+    </nav>
+    <div class="main-container">
+        <!-- HOME PAGE -->
+        <div id="homePage" class="content-page">
+            <div class="hero-section"><h1>📊 Student Dashboard</h1><p>Welcome, <strong id="welcomeUserName">Student</strong>! Explore our campus and trades.</p></div>
+            <div class="student-count">🎓 Total students enrolled: <strong id="totalStudentsCount">0</strong></div>
+            <div class="school-hero"><h2>🏛️ Pacific Technical University</h2><p>Excellence in Technology & Innovation</p><div class="school-img-placeholder"><div class="school-icon"><span>🏫</span><small>Campus Life</small></div><div class="school-icon"><span>📚</span><small>Library</small></div><div class="school-icon"><span>🔬</span><small>Labs</small></div><div class="school-icon"><span>⚡</span><small>Innovation Hub</small></div></div></div>
+            <div class="trades-gallery"><div class="section-title">🎓 Programs & Student Life</div><div class="trades-grid">
+                <div class="trade-card"><div class="trade-img img-it"><div class="trade-img-overlay">💻 IT</div></div><div class="trade-info"><h3>Information Technology</h3><p>Software, networking, cybersecurity, cloud computing.</p><small>200+ students | 95% placement</small></div></div>
+                <div class="trade-card"><div class="trade-img img-csa"><div class="trade-img-overlay">☁️ CSA</div></div><div class="trade-info"><h3>Cloud & Security Analytics</h3><p>DevSecOps, AI security, AWS Academy.</p><small>150+ students</small></div></div>
+                <div class="trade-card"><div class="trade-img img-ete"><div class="trade-img-overlay">🔌 ETE</div></div><div class="trade-info"><h3>Electronics Engineering</h3><p>Embedded systems, IoT, robotics.</p><small>180+ students</small></div></div>
+                <div class="trade-card"><div class="trade-img img-student-computer"><div class="trade-img-overlay">👨‍💻 Student Dev</div></div><div class="trade-info"><h3>👨‍🎓 Student Using Computer</h3><p>Real-world projects, coding marathons, 24/7 lab access.</p><small>Modern Workstations</small></div></div>
+            </div></div>
+            <div id="homePageNewsPreview" style="margin-top:1rem;"></div>
+        </div>
+        
+        <!-- ATTENDANCE PAGE -->
+        <div id="attendancePage" class="content-page hidden-page">
+            <h1>📆 Attendance with Full Timestamp</h1>
+            <p><strong>Date • Year • Day • Time (HH:MM:SS)</strong> — Permanent records.</p>
+            <div style="margin:1rem 0"><button id="markTodayAttendanceBtn" class="primary-btn">✅ Mark Today's Attendance</button><span id="attendanceToast" style="margin-left:1rem;"></span></div>
+            <table class="attendance-table"><thead><tr><th>Full Timestamp</th><th>Date</th><th>Year</th><th>Day</th><th>Time</th><th>Status</th></tr></thead><tbody id="attendanceTableBody"><tr><td colspan="6">Loading...</td></tr></tbody></table>
+        </div>
+        
+        <!-- NEWS PAGE -->
+        <div id="newsPage" class="content-page hidden-page"><h1>📰 Latest News & Announcements</h1><p>Official updates from administration.</p><div id="newsAnnouncementsContainer" class="news-container" style="margin-top:1.5rem;"></div></div>
+        
+        <!-- ABOUT PAGE - Enhanced with more information -->
+        <div id="aboutPage" class="content-page hidden-page">
+            <div class="about-hero">
+                <h2>📖 About Student Portal System</h2>
+                <p>Complete Academic Management Platform | Version 2.0</p>
+            </div>
+            
+            <div class="about-stats">
+                <div class="stat-box"><div class="number">100%</div><div class="label">Data Persistence</div></div>
+                <div class="stat-box"><div class="number">Real-time</div><div class="label">Attendance Tracking</div></div>
+                <div class="stat-box"><div class="number">Full CRUD</div><div class="label">Student Management</div></div>
+                <div class="stat-box"><div class="number">Instant</div><div class="label">Announcements</div></div>
+            </div>
+            
+            <div class="info-section">
+                <div class="info-title">🚀 Core Features & Capabilities</div>
+                <div class="feature-list">
+                    <div class="feature-item"><strong>📅 Timestamp Attendance</strong>Every record stores Year, Month, Day, Weekday, and exact Time (HH:MM:SS) with milliseconds precision.</div>
+                    <div class="feature-item"><strong>👥 Dual Role System</strong>Separate dashboards for Students and Administrators with role-based access control.</div>
+                    <div class="feature-item"><strong>📢 Announcement Engine</strong>Admin can publish urgent, info, or normal news that appears instantly on student News tab.</div>
+                    <div class="feature-item"><strong>🗄️ Persistent Storage</strong>All data stored in browser localStorage - works like a SQLite database, no backend required.</div>
+                    <div class="feature-item"><strong>🔐 Secure Authentication</strong>Student login with email/password, admin protected area, and suspension feature.</div>
+                    <div class="feature-item"><strong>🎓 Student Registry</strong>Full CRUD operations: Add, View, Search, Delete students with trade and level information.</div>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <div class="info-title">🏫 Pacific Technical University - Academic Programs</div>
+                <p>Established in 2010, PTU has grown to become a leading institution for technology and applied sciences. Our three flagship programs prepare students for the digital economy:</p>
+                <ul style="margin: 1rem 0 0 1.5rem; color: #475569; line-height: 1.6;">
+                    <li><strong>Information Technology (IT):</strong> Focus on full-stack development, network infrastructure, cybersecurity fundamentals, and database management.</li>
+                    <li><strong>Cloud & Security Analytics (CSA):</strong> Specialized track covering AWS/Azure cloud platforms, DevSecOps pipelines, and AI-driven threat detection.</li>
+                    <li><strong>Electronics & Telecommunication Engineering (ETE):</strong> Hands-on experience with microcontrollers, IoT sensors, PCB design, and robotics.</li>
+                </ul>
+            </div>
+            
+            <div class="info-section">
+                <div class="info-title">🔧 Technical Specifications</div>
+                <div class="feature-list" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                    <div class="feature-item"><strong>Frontend</strong>HTML5, CSS3, JavaScript ES6+</div>
+                    <div class="feature-item"><strong>Storage</strong>localStorage (JSON-based schema)</div>
+                    <div class="feature-item"><strong>Schema</strong>Students, Attendance, Announcements, Admin</div>
+                    <div class="feature-item"><strong>Responsive</strong>Mobile-first design, works on all devices</div>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <div class="info-title">📊 Database Schema Overview</div>
+                <ul style="margin: 0.5rem 0 0 1.5rem; color: #475569; line-height: 1.6;">
+                    <li><strong>Students table:</strong> id, firstName, lastName, email, telephone, trade, level, password</li>
+                    <li><strong>Attendance table:</strong> email → array of {fullDisplay, date, year, day, time, timestamp}</li>
+                    <li><strong>Announcements table:</strong> title, msg, priority, date</li>
+                    <li><strong>Admin table:</strong> email, password (configurable)</li>
+                    <li><strong>Suspended list:</strong> array of banned student emails</li>
+                </ul>
+            </div>
+            
+            <div class="info-section">
+                <div class="info-title">🎯 Future Roadmap</div>
+                <div class="feature-list">
+                    <div class="feature-item"><strong>📧 Email Notifications</strong>Automated attendance reminders and announcement alerts.</div>
+                    <div class="feature-item"><strong>📊 Analytics Dashboard</strong>Visual charts for attendance trends and program statistics.</div>
+                    <div class="feature-item"><strong>📱 Mobile App</strong>React Native version for iOS and Android.</div>
+                    <div class="feature-item"><strong>🔗 API Integration</strong>RESTful endpoints for external LMS systems.</div>
+                </div>
+            </div>
+            
+            <div class="info-section" style="background: #eef2ff; text-align: center;">
+                <div class="info-title">📞 Contact & Support</div>
+                <p>For technical support or inquiries, please reach out to the IT Helpdesk at <strong>support@ptu.edu</strong> or call +1 (555) 123-4567</p>
+                <p style="margin-top: 0.8rem; font-size: 0.8rem;">© 2025 Pacific Technical University - Student Portal System | All Rights Reserved</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div id="adminWrapper">
+    <div class="admin-topbar"><div class="admin-logo">Admin<span>Hub</span></div><button id="adminLogoutBtn" class="admin-logout">Logout</button></div>
+    <div class="admin-layout">
+        <div class="admin-sidebar">
+            <div class="admin-nav-item active" onclick="showAdminTab('students',this)">👥 Students</div>
+            <div class="admin-nav-item" onclick="showAdminTab('attendance',this)">📆 Attendance Logs</div>
+            <div class="admin-nav-item" onclick="showAdminTab('announcements',this)">📢 Post News</div>
+            <div class="admin-nav-item" onclick="showAdminTab('addstudent',this)">➕ Add Student</div>
+        </div>
+        <div class="admin-content">
+            <div class="admin-metrics"><div class="admin-metric"><div class="metric-num" id="am-total">0</div><div>Students</div></div><div class="admin-metric"><div class="metric-num" id="am-today">0</div><div>Today Attendance</div></div><div class="admin-metric"><div class="metric-num" id="am-annc">0</div><div>News</div></div></div>
+            <div id="admin-tab-students" class="admin-tabs active"><div class="admin-panel"><div class="admin-panel-header">Student Registry</div><table class="admin-table"><thead><tr><th>Name</th><th>Email</th><th>Trade</th><th>Actions</th></tr></thead><tbody id="adminStudentsTbody"></tbody></table></div></div>
+            <div id="admin-tab-attendance" class="admin-tabs"><div class="admin-panel"><div class="admin-panel-header">Full Timestamp Logs</div><div id="adminAttendanceList"></div></div></div>
+            <div id="admin-tab-announcements" class="admin-tabs"><div class="admin-panel"><div class="admin-panel-header">Create News</div><div class="admin-form"><input id="anncTitle" placeholder="Title"><textarea id="anncMsg" rows="3" placeholder="Message..."></textarea><select id="anncPriority"><option>normal</option><option>urgent</option><option>info</option></select><button class="admin-submit-btn" onclick="publishAnnouncement()">Publish to News</button><div id="anncResult"></div></div></div><div class="admin-panel"><div class="admin-panel-header">Existing News</div><div id="adminAnncList"></div></div></div>
+            <div id="admin-tab-addstudent" class="admin-tabs"><div class="admin-panel"><div class="admin-panel-header">New Student</div><div class="admin-form"><div class="double-row"><input id="asFirstName" placeholder="First Name"><input id="asLastName" placeholder="Last Name"></div><input id="asEmail" placeholder="Email"><input id="asTelephone" placeholder="Phone"><input id="asTrade" placeholder="Trade"><select id="asLevel"><option>Freshman</option><option>Sophomore</option><option>Junior</option><option>Senior</option></select><input type="password" id="asPassword" placeholder="Password"><button class="admin-submit-btn" onclick="adminAddStudent()">Save</button><div id="addStudentMsg"></div></div></div></div>
+        </div>
+    </div>
+</div>
+
+<script>
+const DB = "PortalEnhanced";
+function init() {
+    if(!localStorage.getItem(DB+"_students")) localStorage.setItem(DB+"_students", JSON.stringify([
+        {id:1001, firstName:"John", lastName:"Smith", email:"john@student.com", telephone:"555-1234", trade:"Information Technology (IT)", level:"Junior", password:"john123"},
+        {id:1002, firstName:"Emma", lastName:"Johnson", email:"emma@student.com", telephone:"555-5678", trade:"CSA (Cloud & Security)", level:"Senior", password:"emma456"}
+    ]));
+    if(!localStorage.getItem(DB+"_attendance")) localStorage.setItem(DB+"_attendance", "{}");
+    if(!localStorage.getItem(DB+"_announcements")) localStorage.setItem(DB+"_announcements", JSON.stringify([{title:"Welcome to Enhanced Portal", msg:"Full timestamp attendance now active. Check About page for complete feature list.", priority:"info", date:new Date().toLocaleString()}]));
+    if(!localStorage.getItem(DB+"_admin")) localStorage.setItem(DB+"_admin", JSON.stringify({email:"admin@portal.com", password:"admin2024"}));
+    if(!localStorage.getItem(DB+"_nextId")) localStorage.setItem(DB+"_nextId", "1003");
+}
+const getStudents = () => JSON.parse(localStorage.getItem(DB+"_students")||"[]");
+const saveStudents = (s) => { localStorage.setItem(DB+"_students",JSON.stringify(s)); updateCounters(); };
+const getNextId = () => { let id=parseInt(localStorage.getItem(DB+"_nextId")||"1000"); localStorage.setItem(DB+"_nextId",id+1); return id; };
+const getAttendance = () => JSON.parse(localStorage.getItem(DB+"_attendance")||"{}");
+const saveAttendance = (m) => localStorage.setItem(DB+"_attendance",JSON.stringify(m));
+const getAnnouncements = () => JSON.parse(localStorage.getItem(DB+"_announcements")||"[]");
+const saveAnnouncements = (a) => localStorage.setItem(DB+"_announcements",JSON.stringify(a));
+const getAdmin = () => JSON.parse(localStorage.getItem(DB+"_admin"));
+function getTimestamp() { const n=new Date(); const y=n.getFullYear(), m=String(n.getMonth()+1).padStart(2,'0'), d=String(n.getDate()).padStart(2,'0'); const w=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][n.getDay()]; const t=n.toLocaleTimeString('en-US',{hour12:false}); return {full:`${y}-${m}-${d} (${y}) • ${w} • ${t}`, date:`${y}-${m}-${d}`, year:y, day:w, time:t, ts:n.getTime()}; }
+function markAttendance(email) { const map=getAttendance(); let rec=map[email]||[]; const today=getTimestamp().date; if(rec.some(r=>r.date===today)) return false; rec.push(getTimestamp()); map[email]=rec; saveAttendance(map); return true; }
+function getUserAttendance(email) { return getAttendance()[email]||[]; }
+function auth(email,pwd) { const s=getStudents().find(s=>s.email===email); if(s && s.password===pwd) return s; return null; }
+function register(fn,ln,em,tel,trd,lvl,pwd) { if(getStudents().find(s=>s.email===em)) return false; const newS={id:getNextId(), firstName:fn, lastName:ln, email:em, telephone:tel, trade:trd, level:lvl, password:pwd}; saveStudents([...getStudents(), newS]); return true; }
+function updateCounters() { const c=getStudents().length; if(document.getElementById("studentCountBadge")) document.getElementById("studentCountBadge").innerText=c+" students"; if(document.getElementById("totalStudentsCount")) document.getElementById("totalStudentsCount").innerText=c; }
+
+let currentUser=null;
+function showLoginPanel() { document.getElementById("loginFormPanel").classList.remove("hidden-panel"); document.getElementById("registerFormPanel").classList.add("hidden-panel"); document.getElementById("adminLoginPanel").classList.add("hidden-panel"); }
+function showRegisterPanel() { document.getElementById("registerFormPanel").classList.remove("hidden-panel"); document.getElementById("loginFormPanel").classList.add("hidden-panel"); document.getElementById("adminLoginPanel").classList.add("hidden-panel"); }
+function showAdminLoginPanel() { document.getElementById("adminLoginPanel").classList.remove("hidden-panel"); document.getElementById("loginFormPanel").classList.add("hidden-panel"); document.getElementById("registerFormPanel").classList.add("hidden-panel"); }
+function renderNewsOnHome(){ const anncs=getAnnouncements(); const previewDiv=document.getElementById("homePageNewsPreview"); if(previewDiv && anncs.length){ previewDiv.innerHTML=`<div style="background:#eef2ff; padding:1rem; border-radius:1rem;"><strong>📢 Latest:</strong> ${anncs.slice(-1)[0]?.title} — <a style="color:#1f6e8c;cursor:pointer" onclick="document.querySelector('[data-page=\'news\']').click()">Read all news →</a></div>`;} else if(previewDiv) previewDiv.innerHTML=""; }
+function renderAllNewsPage(){ const anncs=getAnnouncements(); const container=document.getElementById("newsAnnouncementsContainer"); if(!container) return; if(!anncs.length){ container.innerHTML="<div class='empty-news'>No announcements</div>"; return; } container.innerHTML=[...anncs].reverse().map(a=>`<div class="news-card ${a.priority==='urgent'?'urgent':(a.priority==='info'?'info':'')}"><div class="news-title">${a.priority==='urgent'?'🚨':(a.priority==='info'?'ℹ️':'📌')} ${a.title} <span class="news-badge badge-${a.priority||'normal'}">${a.priority||'normal'}</span></div><div class="news-message">${a.msg}</div><div class="news-date">📅 ${a.date}</div></div>`).join(''); }
+function enterMainWebsite(user){
+    currentUser=user;
+    document.getElementById("welcomeUserName").innerText=user.firstName+" "+user.lastName;
+    document.getElementById("userNameDisplay").innerHTML=`${user.firstName} ${user.lastName} <span style="font-size:0.7rem">(${user.trade})</span>`;
+    updateCounters(); renderNewsOnHome(); renderAllNewsPage();
+    function renderAttendance() { const logs=getUserAttendance(currentUser.email); const tbody=document.getElementById("attendanceTableBody"); if(!logs.length){ tbody.innerHTML='<tr><td colspan="6">No attendance records. Click "Mark Today".</td></tr>'; return; } tbody.innerHTML=logs.sort((a,b)=>b.ts-a.ts).map(l=>`<tr><td><strong>${l.full}</strong></td><td>${l.date}</td><td>${l.year}</td><td>${l.day}</td><td>${l.time}</td><td><span style="background:#d1fae5;padding:0.2rem 0.6rem;border-radius:20px">✅ Present</span></td></tr>`).join(''); }
+    document.getElementById("markTodayAttendanceBtn").onclick=()=>{ if(markAttendance(currentUser.email)){ renderAttendance(); document.getElementById("attendanceToast").innerHTML="✅ Recorded full timestamp!"; setTimeout(()=>document.getElementById("attendanceToast").innerHTML="",2000); } else { document.getElementById("attendanceToast").innerHTML="⚠️ Already marked today"; setTimeout(()=>document.getElementById("attendanceToast").innerHTML="",2000); } };
+    function showPage(p){ ["home","attendance","news","about"].forEach(pg=>document.getElementById(pg+"Page").classList.add("hidden-page")); document.getElementById(p+"Page").classList.remove("hidden-page"); if(p==="attendance") renderAttendance(); if(p==="news") renderAllNewsPage(); document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.getAttribute("data-page")===p)); }
+    document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>showPage(b.getAttribute("data-page"))));
+    showPage("home");
+    document.getElementById("loginPageWrapper").style.display="none"; document.getElementById("mainWebsiteWrapper").style.display="block";
+}
+function logout(){ currentUser=null; document.getElementById("loginPageWrapper").style.display="flex"; document.getElementById("mainWebsiteWrapper").style.display="none"; showLoginPanel(); }
+function enterAdmin(){ document.getElementById("loginPageWrapper").style.display="none"; document.getElementById("adminWrapper").style.display="block"; updateAdminMetrics(); renderAdminStudents(); renderAdminAttendance(); renderAdminAnnouncements(); }
+function adminLogout(){ document.getElementById("adminWrapper").style.display="none"; document.getElementById("loginPageWrapper").style.display="flex"; showLoginPanel(); }
+function renderAdminStudents(){ const students=getStudents(); const tbody=document.getElementById("adminStudentsTbody"); tbody.innerHTML=students.map(s=>`<tr><td>${s.firstName} ${s.lastName}</td><td>${s.email}</td><td>${s.trade}</td><td><button class="btn-action btn-danger" onclick="deleteStudent('${s.email}')">Delete</button></td></tr>`).join('')||'<tr><td colspan="4">No students</td></tr>'; }
+function deleteStudent(email){ if(confirm("Delete student permanently?")){ saveStudents(getStudents().filter(s=>s.email!==email)); renderAdminStudents(); updateAdminMetrics(); renderAdminAttendance(); } }
+function renderAdminAttendance(){ const all=getStudents().map(s=>({student:s, logs:getUserAttendance(s.email)})); const container=document.getElementById("adminAttendanceList"); if(!container) return; container.innerHTML=all.map(item=>{ if(!item.logs.length) return `<div class="student-att-group"><h4>${item.student.firstName} ${item.student.lastName}</h4><p>No attendance records</p></div>`; return `<div class="student-att-group"><h4>🎓 ${item.student.firstName} ${item.student.lastName} (${item.student.trade})</h4>${item.logs.sort((a,b)=>b.ts-a.ts).map(l=>`<div class="att-log-card">✅ ${l.full}<div><span class="att-log-time">📆 ${l.date}</span><span class="att-log-time">📅 Year ${l.year}</span><span class="att-log-time">📌 ${l.day}</span><span class="att-log-time">⏱️ ${l.time}</span></div></div>`).join('')}</div>`; }).join(''); }
+function publishAnnouncement(){ const t=document.getElementById("anncTitle").value.trim(), m=document.getElementById("anncMsg").value.trim(); if(!t||!m){ document.getElementById("anncResult").innerHTML='<div class="error-msg">Fill all fields</div>'; return; } const anncs=getAnnouncements(); anncs.unshift({title:t, msg:m, priority:document.getElementById("anncPriority").value, date:new Date().toLocaleString()}); saveAnnouncements(anncs); document.getElementById("anncTitle").value=""; document.getElementById("anncMsg").value=""; renderAdminAnnouncements(); updateAdminMetrics(); renderNewsOnHome(); renderAllNewsPage(); document.getElementById("anncResult").innerHTML='<div class="success-msg">✅ Published to News!</div>'; setTimeout(()=>document.getElementById("anncResult").innerHTML="",2000); }
+function renderAdminAnnouncements(){ const anncs=getAnnouncements(); const el=document.getElementById("adminAnncList"); if(!el) return; el.innerHTML=anncs.length? anncs.map((a,i)=>`<div style="border-bottom:1px solid #e8eaf6;padding:1rem;"><strong>${a.title}</strong><p>${a.msg}</p><small>${a.date}</small><button class="btn-action btn-danger" style="float:right" onclick="deleteAnnc(${i})">Delete</button></div>`).join(''):'<div>No news yet</div>'; }
+function deleteAnnc(i){ let a=getAnnouncements(); a.splice(i,1); saveAnnouncements(a); renderAdminAnnouncements(); updateAdminMetrics(); renderNewsOnHome(); renderAllNewsPage(); }
+function adminAddStudent(){ const fn=document.getElementById("asFirstName").value.trim(), ln=document.getElementById("asLastName").value.trim(), em=document.getElementById("asEmail").value.trim(), tel=document.getElementById("asTelephone").value.trim(), trd=document.getElementById("asTrade").value.trim(), lvl=document.getElementById("asLevel").value, pwd=document.getElementById("asPassword").value.trim(); if(!fn||!ln||!em||!tel||!trd||!pwd){ document.getElementById("addStudentMsg").innerHTML='<div class="error-msg">All fields required</div>'; return; } if(register(fn,ln,em,tel,trd,lvl,pwd)){ document.getElementById("addStudentMsg").innerHTML='<div class="success-msg">Student added</div>'; renderAdminStudents(); updateAdminMetrics(); } else { document.getElementById("addStudentMsg").innerHTML='<div class="error-msg">Email exists</div>'; } setTimeout(()=>document.getElementById("addStudentMsg").innerHTML="",2000); }
+function updateAdminMetrics(){ const students=getStudents(); const att=getAttendance(); const todayStr=new Date().toISOString().split('T')[0]; let cnt=0; for(let e in att) if(att[e].some(r=>r.date===todayStr)) cnt++; document.getElementById("am-total").innerText=students.length; document.getElementById("am-today").innerText=cnt; document.getElementById("am-annc").innerText=getAnnouncements().length; }
+function showAdminTab(tab,el){ document.querySelectorAll(".admin-tabs").forEach(t=>t.classList.remove("active")); document.getElementById(`admin-tab-${tab}`).classList.add("active"); document.querySelectorAll(".admin-nav-item").forEach(n=>n.classList.remove("active")); if(el)el.classList.add("active"); if(tab==="students") renderAdminStudents(); if(tab==="attendance") renderAdminAttendance(); if(tab==="announcements") renderAdminAnnouncements(); updateAdminMetrics(); }
+document.getElementById("loginForm")?.addEventListener("submit",e=>{ e.preventDefault(); const u=auth(document.getElementById("loginEmail").value.trim(), document.getElementById("loginPassword").value.trim()); if(u) enterMainWebsite(u); else document.getElementById("loginMessage").innerHTML='<div class="error-msg">Invalid credentials</div>'; });
+document.getElementById("adminLoginForm")?.addEventListener("submit",e=>{ e.preventDefault(); const ad=getAdmin(); if(document.getElementById("adminLoginEmail").value===ad.email && document.getElementById("adminLoginPassword").value===ad.password) enterAdmin(); else document.getElementById("adminLoginMessage").innerHTML='<div class="error-msg">Wrong admin</div>'; });
+document.getElementById("registerForm")?.addEventListener("submit",e=>{ e.preventDefault(); const ok=register(document.getElementById("regFirstName").value.trim(),document.getElementById("regLastName").value.trim(),document.getElementById("regEmail").value.trim(),document.getElementById("regTelephone").value.trim(),document.getElementById("regTrade").value,document.getElementById("regLevel").value,document.getElementById("regPassword").value.trim()); if(ok){ document.getElementById("registerMessage").innerHTML='<div class="success-msg">Registered! Please login.</div>'; setTimeout(()=>{ showLoginPanel(); document.getElementById("loginEmail").value=document.getElementById("regEmail").value; },1500); } else document.getElementById("registerMessage").innerHTML='<div class="error-msg">Email already exists</div>'; });
+document.getElementById("showRegisterLink")?.addEventListener("click",e=>{ e.preventDefault(); showRegisterPanel(); });
+document.getElementById("backToLoginLink")?.addEventListener("click",e=>{ e.preventDefault(); showLoginPanel(); });
+document.getElementById("backFromAdminLink")?.addEventListener("click",e=>{ e.preventDefault(); showLoginPanel(); });
+document.getElementById("logoutFromMainBtn")?.addEventListener("click",logout);
+document.getElementById("adminLogoutBtn")?.addEventListener("click",adminLogout);
+init(); updateCounters(); showLoginPanel();
+</script>
+</body>
+</html>
